@@ -1,0 +1,6 @@
+{
+  "name": "AfriQuiz: Explore & Master",
+  "description": "An interactive African quiz app featuring geography, history, culture, a map explorer, and AfriBot - an AI assistant for continental knowledge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

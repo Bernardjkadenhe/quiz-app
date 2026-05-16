@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUser(data) {
+      return data.uid is string && 
+             data.email is string &&
+             data.uid == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) && 
+                    request.resource.data.diff(resource.data).affectedKeys()
+                    .hasOnly(['displayName', 'photoURL', 'xp', 'completedQuizzes', 'discoveredLandmarks']);
+    }
+
+    match /quizzes/{quizId} {
+      allow get, list: if true; // Publicly readable for the app
+    }
+
+    match /landmarks/{landmarkId} {
+      allow get, list: if true; // Publicly readable for exploration
+    }
+  }
+}

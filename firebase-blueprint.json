@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user progress and profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "xp": { "type": "number" },
+        "completedQuizzes": { "type": "object", "description": "Map of quizId to score" },
+        "discoveredLandmarks": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "A set of questions for a specific category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "correctIndex": { "type": "number" },
+              "explanation": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["id", "title", "questions"]
+    },
+    "Landmark": {
+      "title": "Landmark",
+      "description": "Famous landmarks of Africa for exploration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "country": { "type": "string" },
+        "category": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "imagePrompt": { "type": "string" }
+      },
+      "required": ["id", "name", "location"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User progress and profile data."
+    },
+    "quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Quiz content."
+    },
+    "landmarks/{landmarkId}": {
+      "schema": "Landmark",
+      "description": "Famous landmarks data."
+    }
+  }
+}
